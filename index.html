@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Catalogue | Premium Tote Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary: #1a1a1a;
+    --accent: #b89655; 
+    --bg: #fdfbf7;
+}
+
+* { box-sizing: border-box; }
+body, html {
+    margin: 0; padding: 0;
+    width: 100%; height: 100%;
+    font-family: 'Inter', sans-serif;
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--primary);
+}
+
+/* Glassmorphism Navbar */
+nav {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    padding: 25px 0;
+    text-align: center;
+    position: fixed;
+    top: 0; width: 100%; z-index: 1000;
+    transition: 0.4s;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+nav:hover { background: rgba(255, 255, 255, 0.95); border-bottom: 1px solid #eee; }
+
+nav a {
+    color: white; margin: 0 20px;
+    text-decoration: none; font-size: 11px;
+    letter-spacing: 2px; text-transform: uppercase;
+    font-weight: 600; transition: 0.3s;
+}
+
+nav:hover a { color: var(--primary); }
+
+/* --- FULL SCREEN HERO --- */
+.hero {
+    height: 100vh;
+    display: flex; justify-content: center; align-items: center;
+    text-align: center;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                url('https://images.unsplash.com/photo-1544816155-12df9643f363?q=80&w=2000') center/cover no-repeat;
+    color: white;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(45px, 9vw, 90px);
+    margin: 0; font-style: italic;
+    animation: fadeIn 1.2s ease-out;
+}
+
+.hero p {
+    letter-spacing: 5px; text-transform: uppercase;
+    font-size: 14px; margin: 20px 0 40px;
+    opacity: 0.9;
+}
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+/* --- PRODUCT GRID --- */
+.container { max-width: 1400px; margin: 100px auto; padding: 0 40px; }
+
+.section-title {
+    text-align: center; font-family: 'Playfair Display', serif;
+    font-size: 40px; margin-bottom: 60px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 50px;
+}
+
+.card {
+    background: white;
+    transition: 0.5s ease;
+    border: 1px solid #f0f0f0;
+}
+
+.card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.05); }
+
+.img-container { width: 100%; height: 420px; overflow: hidden; }
+
+.card img { width: 100%; height: 100%; object-fit: cover; transition: 0.8s; }
+
+.card:hover img { transform: scale(1.1); }
+
+.card-info { padding: 25px; text-align: left; }
+
+.card h3 { font-family: 'Playfair Display', serif; font-size: 22px; margin: 0 0 10px; }
+
+.price { color: var(--accent); font-weight: 600; font-size: 18px; display: block; margin-bottom: 10px; }
+
+.desc { font-size: 13.5px; color: #666; line-height: 1.6; }
+
+/* --- CONTACT SECTION --- */
+.contact { background: #1a1a1a; color: white; padding: 120px 20px; text-align: center; }
+
+.contact input, .contact textarea {
+    background: transparent; border: none; border-bottom: 1px solid #444;
+    padding: 15px; width: 100%; max-width: 500px;
+    color: white; margin-bottom: 30px; outline: none; font-family: 'Inter', sans-serif;
+}
+
+.contact button {
+    background: white; padding: 18px 60px; border: none;
+    text-transform: uppercase; font-weight: 600; letter-spacing: 2px;
+    cursor: pointer; transition: 0.3s;
+}
+
+.contact button:hover { background: var(--accent); color: white; }
+
+footer { padding: 60px; text-align: center; font-size: 11px; color: #888; background: white; border-top: 1px solid #eee; }
+</style>
+</head>
+<body>
+
+<nav>
+    <a href="#">Home</a>
+    <a href="#products">Collection</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Student Catalogue</h1>
+        <p>The Art of Academic Expression</p>
+        <a href="#products" style="color: white; border: 1px solid white; padding: 12px 30px; text-decoration: none; font-size: 12px; letter-spacing: 2px;">VIEW SERIES</a>
+    </div>
+</section>
+
+<div class="container" id="products">
+    <h2 class="section-title">Signature Collection</h2>
+    <div class="product-grid">
+        
+        <div class="card">
+            <div class="img-container"><img src="images/product1.jpeg" alt="Think Green"></div>
+            <div class="card-info">
+                <h3>Think Green Tote</h3>
+                <span class="price">INR 350.00</span>
+                <p class="desc">A minimalist tribute to sustainable living and eco-conscious study sessions.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="img-container"><img src="images/product2.jpeg" alt="Life Equation"></div>
+            <div class="card-info">
+                <h3>Life Equation Bag</h3>
+                <span class="price">INR 325.00</span>
+                <p class="desc">Where chemical precision meets contemporary street style for the science enthusiast.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="img-container"><img src="images/product3.jpeg" alt="Molecool"></div>
+            <div class="card-info">
+                <h3>Molecool Canvas</h3>
+                <span class="price">INR 315.00</span>
+                <p class="desc">Redefining chemistry puns with a high-grade aesthetic for lab days.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="img-container"><img src="images/product4.jpeg" alt="Floral"></div>
+            <div class="card-info">
+                <h3>Growth Floral Bag</h3>
+                <span class="price">INR 400.00</span>
+                <p class="desc">Sophisticated botanical patterns meet motivational academic resilience.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="img-container"><img src="images/product5.jpeg" alt="Math"></div>
+            <div class="card-info">
+                <h3>Mathematical Muse</h3>
+                <span class="price">INR 360.00</span>
+                <p class="desc">Abstract geometric symbols curated for the logical mind.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="img-container"><img src="images/product6.jpeg" alt="HCOONa"></div>
+            <div class="card-info">
+                <h3>Organic Wisdom</h3>
+                <span class="price">INR 325.00</span>
+                <p class="desc">The iconic "HCOONa Matata" — playful chemistry for the modern student.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="img-container"><img src="images/product7.jpeg" alt="BOSS"></div>
+            <div class="card-info">
+                <h3>BOSS Element Bag</h3>
+                <span class="price">INR 350.00</span>
+                <p class="desc">A periodic table expression of leadership and academic authority.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="img-container"><img src="images/product8.jpeg" alt="Solutions"></div>
+            <div class="card-info">
+                <h3>The Solutionist</h3>
+                <span class="price">INR 425.00</span>
+                <p class="desc">Bold aesthetics for those who find answers where others find problems.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="img-container"><img src="images/product9.jpeg" alt="Abstract"></div>
+            <div class="card-info">
+                <h3>Abstract Vision</h3>
+                <span class="price">INR 400.00</span>
+                <p class="desc">High-end artistic patterns on our most premium canvas fabric.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="img-container"><img src="images/product10.jpeg" alt="Hustle"></div>
+            <div class="card-info">
+                <h3>Student Hustle</h3>
+                <span class="price">INR 370.00</span>
+                <p class="desc">Engineered for the daily college grind with a minimalist edge.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="img-container"><img src="images/product11.jpeg" alt="Premium"></div>
+            <div class="card-info">
+                <h3>Signature Limited</h3>
+                <span class="price">INR 378.00</span>
+                <p class="desc">The ultimate edition. High-definition craft for the academic elite.</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<section id="contact" class="contact">
+    <h2>Inquiries</h2>
+    <input type="text" placeholder="NAME"><br>
+    <input type="email" placeholder="EMAIL"><br>
+    <textarea placeholder="HOW CAN WE HELP?" rows="3"></textarea><br>
+    <button>SEND MESSAGE</button>
+
+    <div style="margin-top: 60px;">
+        <p style="letter-spacing: 2px; font-size: 14px; color: #888;">Direct Contact</p>
+        <p style="font-size: 22px; color: var(--accent); font-weight: 600;">9971889189</p>
+        <p style="font-size: 14px; color: #666;">studentcatalogue@gmail.com</p>
+    </div>
+</section>
+
+<footer>
+    © 2026 STUDENT CATALOGUE | CURATING EXCELLENCE FOR THE BOLD
+</footer>
+
+</body>
+</html>
